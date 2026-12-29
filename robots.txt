@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://englshin0716-coder.github.io/sitemap.xml
