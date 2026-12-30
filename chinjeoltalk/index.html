@@ -233,6 +233,10 @@
   .two-col .btn{width:100%}
   /* ---------- stats tab ---------- */
   .filters{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .month-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 8px}
+  .month-btn{width:32px;height:32px;border-radius:10px;border:1px solid #EFDDCD;background:#FFFDFB;color:var(--accent);display:flex;align-items:center;justify-content:center;padding:0}
+  .month-btn:active{background:#FFF1E6}
+  .month-label{font-size:14px;font-weight:900;color:var(--ink);min-width:74px;text-align:center;letter-spacing:-.01em}
   .filters .seg{flex:1;margin-bottom:0}
   .select{height:36px;border:1px solid #EFDDCD;border-radius:12px;background:#FFFDFB;font-size:13px;font-weight:700;color:var(--ink-2);padding:0 8px;max-width:128px;outline:none}
   .summary{display:flex;align-items:center;padding:13px 6px;margin-bottom:2px;background:linear-gradient(180deg,#FFFBF6 0%,#FFFFFF 100%);border:1px solid #F3E2D2;box-shadow:0 6px 18px rgba(166,57,15,.07)}
@@ -371,6 +375,7 @@
     d.setDate(d.getDate() - day);
     return d.getTime();
   }
+  function ymOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1); }
   var rnd = function () { return Math.floor(Math.random() * 1e6); };
 
   var STAR_PATH = 'M12 2.7l2.8 5.8 6.3.9-4.55 4.45 1.08 6.3L12 17.2l-5.63 2.95 1.08-6.3L2.9 9.4l6.3-.9z';
@@ -383,6 +388,8 @@
     pencil: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.2-1 10-10a2.12 2.12 0 0 0-3-3l-10 10z"/></svg>',
     x: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     chevron: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.2l6 6 6-6"/></svg>',
+    chevL: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>',
+    chevR: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>',
     checkBig: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="M8.4 10.75l7.2-4.35M8.4 13.25l7.2 4.35"/></svg>',
     swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>',
@@ -733,6 +740,7 @@
     qrStaffId: null,
     qrTable: URL_TABLE,
     period: 'all',
+    month: ymOf(new Date()),
     statsStaffId: 'all',
     feedbackFilter: 'all',
     expandedStaff: null,
@@ -1310,13 +1318,16 @@
     return v;
   }
   function exportCsv() {
+    var filtered = state.ratings.filter(function (r) {
+      return inPeriod(r.at) && (ui.statsStaffId === 'all' || r.staffId === ui.statsStaffId);
+    });
     var totals = {};
-    state.ratings.forEach(function (r) {
+    filtered.forEach(function (r) {
       var k = r.staffId || r.staffName || '';
       totals[k] = (totals[k] || 0) + (Number(r.score) || 0);
     });
     var rows = [['일시', '직원', '별점', '태그', '메모', '테이블', '구분', '총점 합산']];
-    state.ratings.slice().sort(function (a, b) { return a.at - b.at; }).forEach(function (r) {
+    filtered.slice().sort(function (a, b) { return a.at - b.at; }).forEach(function (r) {
       var k = r.staffId || r.staffName || '';
       rows.push([
         fmtFull(r.at),
@@ -1543,6 +1554,7 @@
   function inPeriod(ts) {
     if (ui.period === 'today') return ts >= startOfToday();
     if (ui.period === 'week') return ts >= startOfWeek();
+    if (ui.period === 'month') return ymOf(new Date(ts)) === ui.month;
     return true;
   }
   function topTag(list) {
@@ -1573,9 +1585,16 @@
     var satPct = count ? Math.round(satCount / count * 100) : 0;
 
     // --- filters ---
-    var periodBtns = [['all', '전체'], ['today', '오늘'], ['week', '이번 주']].map(function (p) {
+    var periodBtns = [['all', '전체'], ['today', '오늘'], ['week', '이번 주'], ['month', '월별']].map(function (p) {
       return '<button class="seg-btn' + (ui.period === p[0] ? ' on' : '') + '" data-act="period" data-v="' + p[0] + '">' + p[1] + '</button>';
     }).join('');
+    var monthNav = ui.period === 'month'
+      ? '<div class="month-nav">' +
+          '<button class="month-btn" data-act="month-prev" aria-label="이전 달">' + ICONS.chevL + '</button>' +
+          '<span class="month-label">' + esc((ui.month || ymOf(new Date())).replace('-', '.')) + '</span>' +
+          '<button class="month-btn" data-act="month-next" aria-label="다음 달">' + ICONS.chevR + '</button>' +
+        '</div>'
+      : '';
     var staffOpts = '<option value="all">전체 직원</option>' + state.staff.map(function (s) {
       return '<option value="' + esc(s.id) + '"' + (ui.statsStaffId === s.id ? ' selected' : '') + '>' + esc(s.name) + '</option>';
     }).join('');
@@ -1673,6 +1692,7 @@
         '<div class="seg small" role="tablist" aria-label="기간">' + periodBtns + '</div>' +
         '<select id="statsStaffSelect" class="select" aria-label="직원 필터">' + staffOpts + '</select>' +
       '</div>' +
+      monthNav +
       '<div class="card summary">' +
         '<div class="sum-item"><div class="sum-num">' + count + '</div><div class="sum-lab">총 평가</div></div>' +
         '<div class="sum-div"></div>' +
@@ -1822,6 +1842,15 @@
         ui.period = el.getAttribute('data-v');
         renderStats();
         break;
+      case 'month-prev':
+      case 'month-next': {
+        var mp = (ui.month || ymOf(new Date())).split('-');
+        var mdelta = (act === 'month-next') ? 1 : -1;
+        var mdate = new Date(parseInt(mp[0], 10), parseInt(mp[1], 10) - 1 + mdelta, 1);
+        ui.month = ymOf(mdate);
+        renderStats();
+        break;
+      }
       case 'ffilter':
         ui.feedbackFilter = el.getAttribute('data-v');
         renderStats();
