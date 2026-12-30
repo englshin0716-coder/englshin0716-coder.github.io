@@ -1361,7 +1361,8 @@
     var inner = s.photo ? '<img src="' + esc(s.photo) + '" alt="">' : esc(initialsOf(s));
     return '<span class="avatar ' + (cls || '') + '">' + inner + '</span>';
   }
-  function heroHtml() {
+  function heroHtml(showTable) {
+    var tablePill = (showTable === false) ? '' : '<label class="hero-tbl"><span>테이블</span><input id="rateTableInput" value="' + esc(ui.table) + '" placeholder="번호" maxlength="8" aria-label="테이블 번호"></label>';
     return '<div class="hero">' +
         '<i class="hero-blob b1"></i><i class="hero-blob b2"></i><i class="hero-ring"></i>' +
         '<svg class="hero-curve" viewBox="0 0 390 64" preserveAspectRatio="none" aria-hidden="true">' +
@@ -1369,7 +1370,7 @@
         '</svg>' +
         '<div class="hero-top">' +
           '<span class="hero-kicker">' + ICONS.coffee + '<span>방문해 주셔서 감사해요</span></span>' +
-          '<label class="hero-tbl"><span>테이블</span><input id="rateTableInput" value="' + esc(ui.table) + '" placeholder="번호" maxlength="8" aria-label="테이블 번호"></label>' +
+          tablePill +
         '</div>' +
         '<div class="hero-title">' + esc(brandName()) + '</div>' +
         '<div class="hero-sub">오늘도 기분 좋은 시간 되세요</div>' +
@@ -1444,7 +1445,8 @@
     }
     var staff = staffById(ui.selectedStaffId);
     var showPicker = !staff || ui.showStaffGrid;
-    var staffHtml = heroHtml();
+    var isAdminHome = !CUSTOMER_MODE && showPicker && state.staff.length > 0;
+    var staffHtml = heroHtml(!isAdminHome);
     if (state.staff.length === 0) {
       staffHtml += '<div class="overlap-card picker-card"><div class="empty-card" style="padding:20px 8px">아직 등록된 직원이 없어요.<br>‘점수 집계’ 탭 아래 <b>직원 설정</b>에서 직원을 추가해 주세요.</div></div>';
     } else if (showPicker) {
@@ -1467,8 +1469,7 @@
       return '<button class="chip' + (ui.tags.has(t) ? ' on' : '') + '" data-act="tag" data-tag="' + esc(t) + '">' + esc(t) + '</button>';
     }).join('');
 
-    el.innerHTML = staffHtml +
-      '<div class="card rating-card">' +
+    var ratingHtml = '<div class="card rating-card">' +
         '<h2 class="rating-title">식사 후, 응대가 어땠나요?</h2>' +
         '<textarea id="memoInput" class="memo" rows="2" maxlength="300" placeholder="응대하시며 좋았거나 아쉬웠던 점을 짧게 남겨 주세요">' + esc(ui.memo) + '</textarea>' +
         '<div class="tag-list">' + tagsHtml + '</div>' +
@@ -1477,6 +1478,7 @@
         cdNote +
         '<button class="cta" data-act="submit">평가 보내기</button>' +
       '</div>';
+    el.innerHTML = staffHtml + (isAdminHome ? '' : ratingHtml);
   }
 
   /* ============================================================
