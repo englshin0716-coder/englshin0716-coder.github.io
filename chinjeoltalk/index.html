@@ -143,14 +143,16 @@
   .picker-card,.home-card{padding:0;overflow:hidden}
   .picker-body,.home-body{padding:14px 14px 14px}
   .picker-title{font-size:15px;font-weight:800;color:var(--ink);text-align:center;margin:0 0 12px}
-  .store-cover{position:relative;height:170px;background:#FBE3CC;overflow:hidden}
-  .store-cover .cover-img{width:100%;height:100%;object-fit:cover;display:block}
-  .store-cover .cover-art{width:100%;height:100%;display:block}
-  .store-cover::after{content:'';position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(180deg,rgba(41,30,24,0),rgba(41,30,24,.16));pointer-events:none}
-  .store-cover .cover-edit-btn{position:absolute;right:10px;bottom:14px;z-index:3;display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;background:rgba(255,255,255,.93);color:var(--ink-2);font-size:11px;font-weight:800;padding:6px 10px;box-shadow:0 2px 8px rgba(41,30,24,.18);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-  .store-cover .cover-edit-btn:active{transform:scale(.96);background:#fff}
-  .store-cover .cover-edit-btn svg{width:13px;height:13px;color:var(--accent)}
-  .store-cover .cover-reset-btn{position:absolute;left:10px;bottom:14px;z-index:3;border:0;border-radius:999px;background:rgba(41,30,24,.56);color:#fff;font-size:11px;font-weight:700;padding:6px 10px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .store-cover{position:relative;background:#FDF8F3;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .store-cover .cover-img{width:100%;height:auto;max-height:360px;object-fit:contain;background:#FDF8F3;display:block}
+  .store-cover .cover-art{width:100%;height:auto;display:block}
+  .cover-bar{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:9px 12px 3px;background:#fff}
+  .cover-bar .cover-edit-btn,.cover-bar .cover-reset-btn{display:inline-flex;align-items:center;gap:4px;border-radius:999px;font-size:11px;font-weight:800;padding:6px 11px;line-height:1.2;transition:transform .08s,background .12s}
+  .cover-bar .cover-edit-btn{border:1px solid #F8DCC7;background:#FFF4EB;color:var(--accent)}
+  .cover-bar .cover-edit-btn:active{transform:scale(.96);background:#FFEADA}
+  .cover-bar .cover-edit-btn svg{width:13px;height:13px;color:var(--accent)}
+  .cover-bar .cover-reset-btn{margin-right:auto;border:1px solid #EADFD4;background:#F6EFE8;color:var(--muted)}
+  .cover-bar .cover-reset-btn:active{transform:scale(.96);background:#EFE5DB}
   .home-eyebrow{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border:1px solid #F8DCC7;border-radius:999px;padding:3px 10px;line-height:1.35}
   .home-eyebrow svg{width:12px;height:12px}
   .home-title{font-size:18px;font-weight:900;color:var(--ink);letter-spacing:-.01em;margin:7px 0 3px}
@@ -402,7 +404,7 @@
   };
 
   /* Default store cover illustration (warm boutique cafe / restaurant, inline SVG) */
-  var STORE_COVER_SVG = '<svg class="cover-art" viewBox="0 0 520 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+  var STORE_COVER_SVG = '<svg class="cover-art" viewBox="0 0 520 230" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
     '<defs>' +
       '<linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9D3"/><stop offset="1" stop-color="#F8C79D"/></linearGradient>' +
       '<linearGradient id="cvGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE2B0"/><stop offset="1" stop-color="#F5A35B"/></linearGradient>' +
@@ -1112,20 +1114,20 @@
     roundRect(ctx, 18, 18, W - 36, H - 36, 44);
     ctx.stroke();
 
-    // Terracotta gradient header band with soft decorative shapes
-    var hg = ctx.createLinearGradient(0, 44, 0, 244);
-    hg.addColorStop(0, '#D95F2B');
-    hg.addColorStop(1, '#B43E11');
+    // Soft light-green (연녹색) header band with airy decorative shapes
+    var hg = ctx.createLinearGradient(0, 44, 0, 224);
+    hg.addColorStop(0, '#A7E3BE');
+    hg.addColorStop(1, '#65C490');
     ctx.fillStyle = hg;
-    roundRect(ctx, 44, 44, W - 88, 200, 34);
+    roundRect(ctx, 44, 44, W - 88, 180, 34);
     ctx.fill();
     ctx.save();
-    roundRect(ctx, 44, 44, W - 88, 200, 34);
+    roundRect(ctx, 44, 44, W - 88, 180, 34);
     ctx.clip();
-    ctx.fillStyle = 'rgba(255,255,255,.10)';
+    ctx.fillStyle = 'rgba(255,255,255,.22)';
     ctx.beginPath(); ctx.arc(128, 74, 92, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(792, 216, 112, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(245,158,11,.34)';
+    ctx.fillStyle = 'rgba(255,250,214,.55)';
     ctx.beginPath(); ctx.arc(786, 76, 42, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
@@ -1134,17 +1136,17 @@
 
     // Header — dynamic brand title: "${storeName} 친절톡"
     var title = brandName();
-    ctx.fillStyle = '#FFFFFF';
-    fitFont(ctx, title, '800', 54, 56, FONT, W - 150);
-    ctx.fillText(title, W / 2, 138);
+    ctx.fillStyle = '#113B26';
+    fitFont(ctx, title, '800', 50, 50, FONT, W - 150);
+    ctx.fillText(title, W / 2, 126);
 
     // Subtitle
-    ctx.fillStyle = '#FFE7D4';
-    ctx.font = '600 28px ' + FONT;
-    ctx.fillText('QR 찍고 3초 만에 친절 평가!', W / 2, 190);
+    ctx.fillStyle = '#1F5B3B';
+    ctx.font = '700 26px ' + FONT;
+    ctx.fillText('QR 찍고 3초 만에 친절 평가!', W / 2, 178);
 
     var link = buildLink();
-    var boxX = 150, boxY = 280, box = 600;
+    var boxX = 65, boxY = 238, box = 770;
     if (!link) {
       // Placeholder when no address is available yet
       ctx.strokeStyle = '#E8CDB6';
@@ -1155,8 +1157,8 @@
       ctx.setLineDash([]);
       ctx.fillStyle = '#A08C7E';
       ctx.font = '600 34px ' + FONT;
-      ctx.fillText('배포 후 주소를 입력하면', W / 2, boxY + 280);
-      ctx.fillText('QR 코드가 만들어져요', W / 2, boxY + 332);
+      ctx.fillText('배포 후 주소를 입력하면', W / 2, boxY + 365);
+      ctx.fillText('QR 코드가 만들어져요', W / 2, boxY + 417);
     } else {
       var qr = QRGen.encode(link);
       ctx.fillStyle = '#FFFFFF';
@@ -1193,22 +1195,22 @@
     }
     if (line1) {
       ctx.fillStyle = '#291E18';
-      fitFont(ctx, line1, '800', 48, 48, FONT, W - 200);
-      ctx.fillText(line1, W / 2, 958);
+      fitFont(ctx, line1, '800', 42, 42, FONT, W - 200);
+      ctx.fillText(line1, W / 2, 1054);
     }
     if (line2) {
-      ctx.fillStyle = '#C2410C';
-      fitFont(ctx, line2, '700', 33, 33, FONT, W - 200);
-      ctx.fillText(line2, W / 2, line1 ? 1010 : 958);
+      ctx.fillStyle = '#2E7D54';
+      fitFont(ctx, line2, '700', 30, 30, FONT, W - 200);
+      ctx.fillText(line2, W / 2, line1 ? 1094 : 1054);
     }
 
     // Bottom lines
     ctx.fillStyle = '#8A766A';
-    ctx.font = '600 26px ' + FONT;
-    ctx.fillText('카메라로 스캔해 주세요', W / 2, 1112);
+    ctx.font = '600 23px ' + FONT;
+    ctx.fillText('카메라로 스캔해 주세요', W / 2, 1132);
     ctx.fillStyle = '#BBA99C';
-    ctx.font = '600 21px ' + FONT;
-    ctx.fillText(title, W / 2, 1156);
+    ctx.font = '600 19px ' + FONT;
+    ctx.fillText(title, W / 2, 1166);
   }
   function updateQrOutputs() {
     var link = buildLink();
@@ -1412,13 +1414,14 @@
   function coverHtml(showEdit) {
     var editBtns = '';
     if (showEdit) {
-      editBtns = '<button type="button" class="cover-edit-btn" data-act="pick-store-photo">' + ICONS.camera + '<span>이미지 바꾸기</span></button>' +
-        (state.storePhoto ? '<button type="button" class="cover-reset-btn" data-act="clear-store-photo">기본 이미지로</button>' : '');
+      editBtns = '<div class="cover-bar">' +
+        (state.storePhoto ? '<button type="button" class="cover-reset-btn" data-act="clear-store-photo">기본 이미지로</button>' : '') +
+        '<button type="button" class="cover-edit-btn" data-act="pick-store-photo">' + ICONS.camera + '<span>이미지 바꾸기</span></button>' +
+        '</div>';
     }
     return '<div class="store-cover">' +
       (state.storePhoto ? '<img class="cover-img" src="' + esc(state.storePhoto) + '" alt="매장 대표 이미지">' : STORE_COVER_SVG) +
-      editBtns +
-      '</div>';
+      '</div>' + editBtns;
   }
   function pickerCardHtml() {
     return '<div class="overlap-card picker-card">' + coverHtml(false) +
