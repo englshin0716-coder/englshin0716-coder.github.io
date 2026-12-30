@@ -97,12 +97,17 @@
   .cta{
     width:100%;height:44px;border:0;border-radius:14px;
     background:linear-gradient(135deg,#2F9E68 0%,#237F53 55%,#1B6B47 100%);color:#fff;
-    font-size:15px;font-weight:800;letter-spacing:-.01em;margin-top:7px;
+    font-size:15px;font-weight:800;letter-spacing:-.01em;margin-top:9px;
     box-shadow:0 10px 22px rgba(27,107,71,.30);transition:transform .08s,filter .12s;
     display:flex;align-items:center;justify-content:center;gap:6px;
   }
   .cta:active{transform:scale(.985);filter:brightness(.97)}
   .cta:disabled{background:#C9DFD2;box-shadow:none}
+  .cta.cta-soft{
+    background:linear-gradient(135deg,#7ED6A6 0%,#58BE89 100%);color:#113B26;
+    box-shadow:0 8px 20px rgba(88,190,137,.30);
+  }
+  .cta.cta-soft:disabled{background:#C9DFD2;color:#6B7A72;box-shadow:none}
   .text-input{width:100%;height:42px;border:1px solid #EFDDCD;border-radius:12px;padding:0 12px;font-size:14px;background:#FFFDFB;color:var(--ink);outline:none}
   .text-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,127,83,.12)}
   .text-input::placeholder,.memo::placeholder{color:#B9A79A}
@@ -126,7 +131,7 @@
   .hero-title{position:relative;font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.2;color:#113B26}
   .hero-sub{position:relative;margin-top:1px;font-size:12px;font-weight:700;line-height:1.3;color:#154A2E}
   .overlap-card{position:relative;z-index:2;margin:-16px 10px 0;background:#fff;border:1px solid #E3EFE8;border-radius:24px;box-shadow:0 14px 28px rgba(23,107,71,.10),0 2px 6px rgba(41,30,24,.05)}
-  .intro-card{padding:0 14px 10px;text-align:center}
+  .intro-card{padding:0 14px 12px;text-align:center}
   .intro-avatar{display:flex;justify-content:center;margin-top:-16px}
   .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#E7F8EF,#BFEAD2);color:#176342;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;overflow:hidden;flex:none}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
@@ -180,10 +185,10 @@
   .staff-card .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
   .staff-card .say{font-size:11.5px;font-weight:600;color:#8C7769;line-height:1.35;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
   /* ---------- rating card ---------- */
-  .rating-card{padding:10px 14px 10px;margin-top:6px}
+  .rating-card{padding:12px 14px 14px;margin-top:16px}
   .rating-title{font-size:16px;font-weight:800;line-height:1.3;margin:0;letter-spacing:-.01em;text-align:center;color:var(--ink)}
-  .rating-card .memo{margin-top:6px}
-  .stars{display:flex;justify-content:center;gap:2px;margin:2px 0 0}
+  .rating-card .memo{margin-top:8px;height:118px;min-height:118px;padding:12px 14px;font-size:14.5px;line-height:1.45;border-radius:14px}
+  .stars{display:flex;justify-content:center;gap:2px;margin:4px 0 0}
   .star{background:none;border:0;padding:3px 5px;color:#E9DDD1;transition:transform .1s,color .12s;line-height:0}
   .star svg{width:31px;height:31px}
   .star.on{color:var(--gold)}
@@ -193,7 +198,7 @@
   .score-line{text-align:center;font-size:12.5px;color:var(--faint);font-weight:700;min-height:17px;margin-bottom:0}
   .score-line.on{color:#B45309;font-weight:800}
   .tag-list{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:0;justify-content:center}
-  .rating-card .tag-list{margin-top:6px}
+  .rating-card .tag-list{margin-top:8px}
   .chip{background:#FFFBF7;border:1px solid #DCE9E1;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:700;color:var(--muted);min-height:25px;transition:background .12s,border-color .12s,color .12s,box-shadow .12s}
   .chip.on{background:linear-gradient(135deg,#3FB376,#1F7F55);border-color:transparent;color:#fff;box-shadow:0 4px 10px rgba(31,127,83,.24)}
   .chip-sm{padding:4px 11px;font-size:12.5px;min-height:28px}
@@ -224,8 +229,8 @@
   .field-inline input{width:128px;height:38px;border:1px solid #EFDDCD;border-radius:11px;padding:0 10px;font-size:14px;font-weight:600;background:#FFFDFB;color:var(--ink);outline:none}
   .field-inline input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,127,83,.12)}
   .field-inline em{font-style:normal;font-size:11.5px;color:var(--faint);font-weight:600}
-  .qr-preview{display:flex;justify-content:center;margin:0 0 10px}
-  #qrCanvas{width:192px;height:auto;border-radius:16px;border:1px solid #E3EFE8;box-shadow:0 12px 30px rgba(23,107,71,.14),0 2px 6px rgba(41,30,24,.05);background:#fff;display:block}
+  .qr-preview{display:flex;justify-content:center;margin:2px 0 12px}
+  #qrCanvas{width:min(300px, 82vw, calc((100vh - 402px) * 0.75));max-width:100%;height:auto;border-radius:16px;border:1px solid #E3EFE8;box-shadow:0 12px 30px rgba(23,107,71,.14),0 2px 6px rgba(41,30,24,.05);background:#fff;display:block}
   .url-label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 2px 5px}
   .tiny-note{margin:7px 2px 0;font-size:12px;color:var(--muted);line-height:1.45}
   .base-row{display:flex;justify-content:flex-end;margin:-2px 2px 4px}
@@ -1533,7 +1538,7 @@
       staffChips +
       baseBox +
       '<div class="qr-preview"><canvas id="qrCanvas" width="900" height="1200" aria-label="QR 카드 미리보기"></canvas></div>' +
-      '<button class="cta" data-act="save-png">QR 이미지 저장 (PNG)</button>' +
+      '<button class="cta cta-soft" data-act="save-png">QR 이미지 저장 (PNG)</button>' +
       '<div class="two-col">' +
         '<button class="btn ghost" data-act="copy-link">링크 복사</button>' +
         '<button class="btn ghost" data-act="print">인쇄하기</button>' +
