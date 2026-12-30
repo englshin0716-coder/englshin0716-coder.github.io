@@ -227,7 +227,9 @@
   #qrCanvas{width:192px;height:auto;border-radius:16px;border:1px solid #F2E2D3;box-shadow:0 12px 30px rgba(166,57,15,.16),0 2px 6px rgba(41,30,24,.05);background:#fff;display:block}
   .url-label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 2px 5px}
   .tiny-note{margin:7px 2px 0;font-size:12px;color:var(--muted);line-height:1.45}
-  .link-row{margin-top:6px;background:#FFF6EE;border:1px solid #F6E4D4;border-radius:10px;padding:7px 10px;font-size:11.5px;color:var(--muted);word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.4}
+  .base-row{display:flex;justify-content:flex-end;margin:-2px 2px 4px}
+  .base-toggle{background:none;border:0;color:var(--faint);font-size:11.5px;font-weight:700;padding:4px 2px;text-decoration:underline;text-underline-offset:2px}
+  .base-box{margin:2px 0 6px;padding:10px;background:#FFF9F3;border:1px dashed #EAD3BF;border-radius:14px}
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
   .two-col .btn{width:100%}
   /* ---------- stats tab ---------- */
@@ -720,7 +722,8 @@
     requestsOpen: false,
     confirmRemoveStaff: null,
     confirmReset: false,
-    editingStoreName: false
+    editingStoreName: false,
+    showBaseUrl: false
   };
   var lastSubmitAt = 0;
   var bypassOnce = false;
@@ -1444,6 +1447,13 @@
     }
     var baseVal = (state.baseUrl || '').trim() || PAGE_BASE;
     var showFileNote = !IS_HOSTED && !(state.baseUrl || '').trim();
+    var baseBox = '';
+    if (showFileNote) {
+      baseBox = '<div class="base-row"><button class="base-toggle" data-act="toggle-base" aria-expanded="' + (ui.showBaseUrl ? 'true' : 'false') + '">' + (ui.showBaseUrl ? '주소 입력 닫기' : '주소 직접 입력') + '</button></div>' +
+        (ui.showBaseUrl ? '<div class="base-box"><label class="url-label" for="baseUrlInput">배포 후 주소</label>' +
+          '<input id="baseUrlInput" class="text-input" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="예: https://내매장.github.io/friendly-talk/" value="' + esc(baseVal) + '">' +
+          '<p class="tiny-note">지금은 내 파일로 열어서 주소가 없어요. 손님 폰에서 열리려면 배포한 https:// 주소를 위에 붙여넣어 주세요.</p></div>' : '');
+    }
 
     var staffChips = '';
     if (ui.qrMode === 'staff') {
@@ -1464,11 +1474,8 @@
       '</div>' +
       staffChips +
       '<div class="field-inline"><span>테이블 번호</span><input id="qrTableInput" value="' + esc(ui.qrTable) + '" placeholder="예: 3" maxlength="8" aria-label="테이블 번호"><em>비우면 공용</em></div>' +
+      baseBox +
       '<div class="qr-preview"><canvas id="qrCanvas" width="900" height="1200" aria-label="QR 카드 미리보기"></canvas></div>' +
-      '<label class="url-label" for="baseUrlInput">배포 후 주소</label>' +
-      '<input id="baseUrlInput" class="text-input" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="예: https://내매장.github.io/friendly-talk/" value="' + esc(baseVal) + '">' +
-      (showFileNote ? '<p class="tiny-note">지금은 내 파일로 열어서 주소가 없어요. 손님 폰에서 열리려면 배포한 https:// 주소를 위에 붙여넣어 주세요.</p>' : '') +
-      '<div class="link-row" id="linkText"></div>' +
       '<button class="cta" data-act="save-png">QR 이미지 저장 (PNG)</button>' +
       '<div class="two-col">' +
         '<button class="btn ghost" data-act="copy-link">링크 복사</button>' +
@@ -1770,6 +1777,10 @@
         break;
       case 'share':
         doShare();
+        break;
+      case 'toggle-base':
+        ui.showBaseUrl = !ui.showBaseUrl;
+        renderQr();
         break;
       case 'print':
         doPrint();
