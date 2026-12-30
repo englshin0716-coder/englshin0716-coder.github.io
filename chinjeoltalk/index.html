@@ -256,6 +256,10 @@
   .b-bar i{display:block;height:100%;background:linear-gradient(90deg,#F59E0B 0%,#D95F2B 55%,#B43E11 100%);border-radius:99px}
   .b-meta{font-size:12px;color:var(--muted)}
   .b-meta b{color:var(--ink-2);font-weight:700}
+  .b-sum{display:inline-block;margin-right:6px;background:var(--accent-soft);color:var(--accent);border:1px solid #F8DCC7;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:800}
+  .feed-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 2px 6px}
+  .feed-head .sub-head{margin:0}
+  .feed-head .btn{height:30px;padding:0 9px;font-size:11.5px;border-radius:9px}
   .b-memos{border-top:1px dashed #F0E0D1;padding:10px 14px 12px;display:flex;flex-direction:column;gap:9px;background:#FFFBF7}
   .b-memo{font-size:13px;color:var(--ink-2);white-space:pre-wrap;line-height:1.5}
   .b-memo-top{font-size:11.5px;color:var(--faint);font-weight:600;margin-bottom:2px;display:flex;align-items:center;gap:4px}
@@ -1466,7 +1470,7 @@
     var isAdminHome = !CUSTOMER_MODE && showPicker && state.staff.length > 0;
     var staffHtml = heroHtml(!isAdminHome);
     if (state.staff.length === 0) {
-      staffHtml += '<div class="overlap-card picker-card"><div class="empty-card" style="padding:20px 8px">아직 등록된 직원이 없어요.<br>‘점수 집계’ 탭 아래 <b>직원 설정</b>에서 직원을 추가해 주세요.</div></div>';
+      staffHtml += '<div class="overlap-card picker-card"><div class="empty-card" style="padding:20px 8px">아직 등록된 직원이 없어요.</div></div>';
     } else if (showPicker) {
       staffHtml += CUSTOMER_MODE ? pickerCardHtml() : adminHomeHtml();
     } else {
@@ -1522,7 +1526,7 @@
     var staffChips = '';
     if (ui.qrMode === 'staff') {
       if (staff.length === 0) {
-        staffChips = '<div class="card empty-card" style="margin-bottom:12px">직원이 없어요. ‘점수 집계’ 탭의 직원 설정에서 먼저 직원을 추가해 주세요.</div>';
+        staffChips = '<div class="card empty-card" style="margin-bottom:12px">직원이 없어요.</div>';
       } else {
         staffChips = '<div class="chip-row">' + staff.map(function (s) {
           return '<button class="chip' + (s.id === ui.qrStaffId ? ' on' : '') + '" data-act="qr-staff" data-id="' + esc(s.id) + '">' + esc(s.name) + '</button>';
@@ -1602,6 +1606,10 @@
 
     // --- leaderboard ---
     var boardStaff = state.staff.filter(function (s) { return ui.statsStaffId === 'all' || s.id === ui.statsStaffId; });
+    if (ui.period === 'month') {
+      var sumOf = function (sid) { return ratings.reduce(function (t, r) { return r.staffId === sid ? t + r.score : t; }, 0); };
+      boardStaff = boardStaff.slice().sort(function (a, b) { return sumOf(b.id) - sumOf(a.id); });
+    }
     var boardHtml = '';
     if (boardStaff.length === 0) {
       boardHtml = '<div class="card empty-card">직원을 추가하면 직원별 점수가 여기에 보여요.</div>';
@@ -1614,7 +1622,7 @@
         var tt = topTag(list);
         var pct = n ? Math.max(6, Math.min(100, a / 5 * 100)) : 0;
         var meta = n
-          ? ('평가 ' + n + '건 · <b>합산 ' + sum + '점</b>' + (tt ? ' · 많이 고른 칭찬 <b>' + esc(tt) + '</b>' : ''))
+          ? ('<span class="b-sum">합산 ' + sum + '점</span>평가 ' + n + '건' + (tt ? ' · 많이 고른 칭찬 <b>' + esc(tt) + '</b>' : ''))
           : '아직 평가가 없어요';
         var open = ui.expandedStaff === s.id;
         var memos = '';
@@ -1658,34 +1666,6 @@
       }).join('') + '</div>';
     }
 
-    // --- settings ---
-    var hasSamples = state.ratings.some(function (r) { return r.sample; });
-    var staffEditHtml = state.staff.map(function (s) {
-      var rc = state.ratings.filter(function (r) { return r.staffId === s.id; }).length;
-      var confirm = ui.confirmRemoveStaff === s.id
-        ? '<div class="confirm-row"><span>' + esc(s.name) + '을(를) 뺄까요? 이 직원의 평가 ' + rc + '건도 함께 지워져요.</span>' +
-          '<div class="cf-btns"><button class="cf-btn" data-act="cancel-remove">취소</button><button class="cf-btn danger" data-act="confirm-remove" data-id="' + esc(s.id) + '">빼기</button></div></div>'
-        : '';
-      return '<div class="staff-edit">' +
-        '<div class="se-top">' + avatarHtml(s, 'avatar-sm') +
-          '<input class="text-input se-name" data-field="name" data-id="' + esc(s.id) + '" value="' + esc(s.name) + '" maxlength="20" aria-label="직원 이름">' +
-          '<button class="icon-btn" data-act="remove-staff" data-id="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 빼기">' + ICONS.x + '</button>' +
-        '</div>' +
-        '<input class="text-input se-intro" data-field="intro" data-id="' + esc(s.id) + '" value="' + esc(s.intro) + '" maxlength="60" placeholder="한 줄 소개 (예: 안녕하세요! 오늘 편하게 모시겠습니다.)" aria-label="한 줄 소개">' +
-        '<textarea class="text-input se-profile" data-field="profile" data-id="' + esc(s.id) + '" rows="2" maxlength="220" placeholder="프로필 설명 1~3줄 (담당 업무·추천 메뉴·성격 등)" aria-label="프로필 설명">' + esc(s.profile) + '</textarea>' +
-        '<div class="se-avatar-row">' +
-          '<label class="mini-field">이니셜 <input data-field="avatar" data-id="' + esc(s.id) + '" value="' + esc(s.avatar) + '" maxlength="2" placeholder="자동" aria-label="이니셜 아바타"></label>' +
-          '<label class="btn tiny ghost upload-btn">사진 올리기<input type="file" accept="image/*" data-field="photo" data-id="' + esc(s.id) + '" aria-label="프로필 사진 올리기"></label>' +
-          (s.photo ? '<button class="btn tiny ghost" data-act="clear-photo" data-id="' + esc(s.id) + '">사진 빼기</button>' : '') +
-        '</div>' + confirm +
-      '</div>';
-    }).join('');
-
-    var resetBlock = ui.confirmReset
-      ? '<div class="confirm-row" style="flex-basis:100%"><span>평가 기록을 모두 지울까요? (직원·매장 이름은 그대로 남아요)</span>' +
-        '<div class="cf-btns"><button class="cf-btn" data-act="cancel-reset">취소</button><button class="cf-btn danger" data-act="confirm-reset">지우기</button></div></div>'
-      : '<button class="btn ghost danger-text" data-act="ask-reset">전체 초기화</button>';
-
     el.innerHTML = '' +
       '<div class="sec-head"><h2>점수 집계</h2><p>손님들이 남긴 평가를 한눈에 볼 수 있어요.</p></div>' +
       '<div class="filters">' +
@@ -1701,31 +1681,12 @@
         '<div class="sum-item"><div class="sum-num">' + (count ? satPct + '%' : '–') + '</div><div class="sum-lab">만족(4~5점)</div></div>' +
       '</div>' +
       '<h3 class="sub-head">직원별 점수</h3>' + boardHtml +
-      '<h3 class="sub-head">최근 피드백 <span class="count">' + feedSrc.length + '건</span></h3>' +
+      '<div class="feed-head"><h3 class="sub-head">최근 피드백 <span class="count">' + feedSrc.length + '건</span></h3>' +
+        '<button class="btn tiny ghost" data-act="export-csv">CSV 내보내기</button></div>' +
       '<div class="chip-row" style="margin-bottom:8px">' +
         '<button class="chip chip-sm' + (ui.feedbackFilter === 'all' ? ' on' : '') + '" data-act="ffilter" data-v="all">전체</button>' +
         '<button class="chip chip-sm' + (ui.feedbackFilter === 'low' ? ' on' : '') + '" data-act="ffilter" data-v="low">낮은 점수(1~2점)</button>' +
-      '</div>' + feedHtml +
-      '<h3 class="sub-head" id="staffSettings">직원 설정</h3>' +
-      '<div class="card settings">' +
-        '<div class="store-cover-edit">' +
-          '<div class="sce-head"><span class="sce-title">매장 대표 이미지</span><span class="sce-sub">사진을 올리면 대표 배너로 보여요</span></div>' +
-          '<div class="store-photo-thumb">' + (state.storePhoto ? '<img src="' + esc(state.storePhoto) + '" alt="매장 대표 이미지">' : STORE_COVER_SVG) + '</div>' +
-          '<div class="store-photo-btns">' +
-            '<button type="button" class="btn tiny ghost" data-act="pick-store-photo">사진 올리기</button>' +
-            (state.storePhoto ? '<button type="button" class="btn tiny ghost" data-act="clear-store-photo">기본 이미지로</button>' : '') +
-          '</div>' +
-        '</div>' +
-        '<label class="setting-row"><span class="s-lab">매장 이름</span><input id="storeNameInput" class="text-input" value="' + esc(state.storeName) + '" maxlength="30" placeholder="예: 강남 미소식당"></label>' +
-        '<div class="staff-edit-list">' + staffEditHtml + '</div>' +
-        '<div class="add-staff"><input id="newStaffInput" class="text-input" placeholder="새 직원 이름 (예: 민지)" maxlength="20" aria-label="새 직원 이름"><button class="btn ghost" data-act="add-staff">직원 추가</button></div>' +
-        '<div class="settings-actions">' +
-          (hasSamples ? '<button class="btn ghost" data-act="delete-samples">예시 삭제</button>' : '') +
-          resetBlock +
-          '<button class="btn ghost" data-act="export-csv">CSV 내보내기</button>' +
-        '</div>' +
-      '</div>' +
-      '<p class="foot-note">' + esc(brandName()) + ' v1.1은 현재 기기 브라우저에 저장돼요. 실제 여러 손님 폰의 점수를 한곳에 모으려면 다음 단계에서 클라우드(구글 시트·Supabase 등)를 연결하면 돼요.</p>';
+      '</div>' + feedHtml;
   }
 
   /* ============================================================
