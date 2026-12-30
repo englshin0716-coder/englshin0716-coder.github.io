@@ -108,7 +108,7 @@
   .text-input::placeholder,.memo::placeholder{color:#B9A79A}
   /* ---------- hero + intro ---------- */
   .hero{
-    position:relative;overflow:hidden;border-radius:24px;padding:13px 18px 44px;
+    position:relative;overflow:hidden;border-radius:24px;padding:13px 18px 48px;
     background:linear-gradient(135deg,#DC6530 0%,#C64513 48%,#A6390F 100%);
     color:#fff;box-shadow:0 16px 34px rgba(166,57,15,.28);
   }
@@ -125,9 +125,9 @@
   .hero-tbl input::placeholder{color:rgba(255,255,255,.65);font-weight:700}
   .hero-title{position:relative;font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1.2;text-shadow:0 1px 0 rgba(120,40,8,.25)}
   .hero-sub{position:relative;margin-top:2px;font-size:12.5px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.90)}
-  .overlap-card{position:relative;z-index:2;margin:-22px 10px 0;background:#fff;border:1px solid #F7E8DA;border-radius:24px;box-shadow:0 14px 28px rgba(166,57,15,.12),0 2px 6px rgba(41,30,24,.05)}
+  .overlap-card{position:relative;z-index:2;margin:-20px 10px 0;background:#fff;border:1px solid #F7E8DA;border-radius:24px;box-shadow:0 14px 28px rgba(166,57,15,.12),0 2px 6px rgba(41,30,24,.05)}
   .intro-card{padding:0 14px 12px;text-align:center}
-  .intro-avatar{display:flex;justify-content:center;margin-top:-22px}
+  .intro-avatar{display:flex;justify-content:center;margin-top:-24px}
   .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FFEAD9,#F9CFB2);color:#B43E11;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;overflow:hidden;flex:none}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
   .avatar-xl{width:80px;height:80px;font-size:29px;letter-spacing:-.02em;box-shadow:0 0 0 3px #fff,0 0 0 6px #F6CBB0,0 10px 20px rgba(180,62,17,.22);background:linear-gradient(140deg,#FFE6D2 0%,#F7C2A0 55%,#F0A67C 100%);color:#A63710}
@@ -140,8 +140,25 @@
   .switch-btn{width:100%;height:34px;margin-top:8px;border-radius:11px;border:1.5px solid #F4DECB;background:#FFF9F4;color:var(--accent);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s,background .12s}
   .switch-btn:active{transform:scale(.985);background:#FFF0E3}
   .switch-btn svg{width:15px;height:15px}
-  .picker-card{padding:16px 14px 14px}
+  .picker-card,.home-card{padding:0;overflow:hidden}
+  .picker-body,.home-body{padding:14px 14px 14px}
   .picker-title{font-size:15px;font-weight:800;color:var(--ink);text-align:center;margin:0 0 12px}
+  .store-cover{position:relative;height:170px;background:#FBE3CC;overflow:hidden}
+  .store-cover .cover-img{width:100%;height:100%;object-fit:cover;display:block}
+  .store-cover .cover-art{width:100%;height:100%;display:block}
+  .store-cover::after{content:'';position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(180deg,rgba(41,30,24,0),rgba(41,30,24,.16));pointer-events:none}
+  .home-eyebrow{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border:1px solid #F8DCC7;border-radius:999px;padding:3px 10px;line-height:1.35}
+  .home-eyebrow svg{width:12px;height:12px}
+  .home-title{font-size:18px;font-weight:900;color:var(--ink);letter-spacing:-.01em;margin:7px 0 3px}
+  .home-lead{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0 0 11px}
+  .home-body .cta{margin-top:0}
+  .home-sub{font-size:11.5px;font-weight:800;color:var(--muted);margin:14px 0 8px;display:flex;align-items:center;gap:7px}
+  .home-sub::before,.home-sub::after{content:'';flex:1;height:1px;background:#F1E2D4}
+  .preview-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .preview-staff{background:#FFFDFB;border:1.5px solid #F3E1D0;border-radius:14px;padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ink-2);font-size:12px;font-weight:800;transition:transform .08s,background .12s,border-color .12s}
+  .preview-staff:active{transform:scale(.97);background:#FFF4EB;border-color:var(--accent)}
+  .preview-staff .avatar{width:34px;height:34px;font-size:13px;box-shadow:0 0 0 2px #fff,0 0 0 4px #F7D6BD}
+  .preview-staff .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .staff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .staff-card{
     background:#FFFDFB;border:1.5px solid #F3E1D0;border-radius:20px;padding:14px 10px 12px;
@@ -249,6 +266,14 @@
   .fi-table{margin-top:6px;font-size:11.5px;color:var(--muted);font-weight:600}
   /* ---------- settings ---------- */
   .settings{padding:16px}
+  .store-cover-edit{margin-bottom:14px;padding-bottom:14px;border-bottom:1px dashed #F0E0D1}
+  .sce-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .sce-title{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+  .sce-sub{font-size:11px;color:var(--faint);font-weight:600}
+  .store-photo-thumb{height:96px;border-radius:14px;overflow:hidden;border:1px solid #F2E2D3;background:#FFF6EE;display:flex;align-items:center;justify-content:center}
+  .store-photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .store-photo-thumb svg{width:100%;height:100%;display:block}
+  .store-photo-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
   .setting-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
   .setting-row .s-lab{font-size:12.5px;font-weight:700;color:var(--ink-2);width:58px;flex:none}
   .staff-edit-list{display:flex;flex-direction:column;gap:12px}
@@ -358,6 +383,40 @@
     swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>',
     coffee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5.2a4.8 4.8 0 0 1-4.8 4.8H8.8A4.8 4.8 0 0 1 4 14.2z"/><path d="M16 10.2h1.6a2.6 2.6 0 0 1 0 5.2H16"/><path d="M8 3.4v2.2M12 2.8V5"/></svg>'
   };
+
+  /* Default store cover illustration (warm boutique cafe / restaurant, inline SVG) */
+  var STORE_COVER_SVG = '<svg class="cover-art" viewBox="0 0 520 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<defs>' +
+      '<linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9D3"/><stop offset="1" stop-color="#F8C79D"/></linearGradient>' +
+      '<linearGradient id="cvGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE2B0"/><stop offset="1" stop-color="#F5A35B"/></linearGradient>' +
+      '<linearGradient id="cvAwn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DC6530"/><stop offset="1" stop-color="#B43E11"/></linearGradient>' +
+      '<clipPath id="cvAw"><path d="M34 98 H486 L468 62 H52 Z"/></clipPath>' +
+    '</defs>' +
+    '<rect width="520" height="230" fill="url(#cvSky)"/>' +
+    '<circle cx="438" cy="42" r="52" fill="#F59E0B" opacity=".18"/>' +
+    '<circle cx="438" cy="42" r="30" fill="#F7B24B"/>' +
+    '<path d="M0 190 C60 168 110 180 160 170 C220 158 280 176 340 168 C400 160 460 174 520 164 V230 H0 Z" fill="#F3C9A5" opacity=".55"/>' +
+    '<path d="M70 44 Q260 90 450 44" fill="none" stroke="#B45309" stroke-width="2.5" opacity=".5"/>' +
+    '<g fill="#FFE1A6"><circle cx="120" cy="56" r="4"/><circle cx="170" cy="65" r="4"/><circle cx="225" cy="70" r="4"/><circle cx="280" cy="69" r="4"/><circle cx="335" cy="63" r="4"/><circle cx="390" cy="53" r="4"/></g>' +
+    '<rect x="58" y="70" width="404" height="142" rx="14" fill="#FFF6EA"/>' +
+    '<rect x="58" y="70" width="404" height="18" rx="9" fill="#F6D9BE"/>' +
+    '<rect x="88" y="126" width="132" height="70" rx="8" fill="url(#cvGlass)" stroke="#B45309" stroke-width="4"/>' +
+    '<path d="M154 126 V196 M88 161 H220" stroke="#B45309" stroke-width="4"/>' +
+    '<rect x="300" y="126" width="132" height="70" rx="8" fill="url(#cvGlass)" stroke="#B45309" stroke-width="4"/>' +
+    '<path d="M366 126 V196 M300 161 H432" stroke="#B45309" stroke-width="4"/>' +
+    '<rect x="96" y="134" width="46" height="20" rx="4" fill="#FFF3D9" opacity=".55"/>' +
+    '<rect x="308" y="134" width="46" height="20" rx="4" fill="#FFF3D9" opacity=".55"/>' +
+    '<rect x="238" y="118" width="44" height="94" rx="7" fill="#8E4A22"/>' +
+    '<rect x="245" y="126" width="30" height="44" rx="4" fill="#FFD58F" opacity=".85"/>' +
+    '<circle cx="272" cy="174" r="3" fill="#F59E0B"/>' +
+    '<path d="M34 98 H486 L468 62 H52 Z" fill="url(#cvAwn)"/>' +
+    '<g clip-path="url(#cvAw)" fill="#FFF3E4" opacity=".9"><rect x="52" y="60" width="32" height="42"/><rect x="116" y="60" width="32" height="42"/><rect x="180" y="60" width="32" height="42"/><rect x="244" y="60" width="32" height="42"/><rect x="308" y="60" width="32" height="42"/><rect x="372" y="60" width="32" height="42"/><rect x="436" y="60" width="32" height="42"/></g>' +
+    '<g fill="#A6390F"><circle cx="46" cy="98" r="12"/><circle cx="70" cy="98" r="12"/><circle cx="94" cy="98" r="12"/><circle cx="118" cy="98" r="12"/><circle cx="142" cy="98" r="12"/><circle cx="166" cy="98" r="12"/><circle cx="190" cy="98" r="12"/><circle cx="214" cy="98" r="12"/><circle cx="238" cy="98" r="12"/><circle cx="262" cy="98" r="12"/><circle cx="286" cy="98" r="12"/><circle cx="310" cy="98" r="12"/><circle cx="334" cy="98" r="12"/><circle cx="358" cy="98" r="12"/><circle cx="382" cy="98" r="12"/><circle cx="406" cy="98" r="12"/><circle cx="430" cy="98" r="12"/><circle cx="454" cy="98" r="12"/><circle cx="478" cy="98" r="12"/></g>' +
+    '<g><rect x="70" y="194" width="28" height="18" rx="4" fill="#C2410C"/><path d="M84 194 C76 180 70 176 66 168 C76 170 82 180 84 194 Z" fill="#7C9A5E"/><path d="M84 194 C92 180 98 176 102 168 C92 170 86 180 84 194 Z" fill="#8CAE6B"/><path d="M84 194 C84 180 84 174 84 164 C88 174 88 184 84 194 Z" fill="#6E8F52"/>' +
+    '<rect x="422" y="194" width="28" height="18" rx="4" fill="#C2410C"/><path d="M436 194 C428 180 422 176 418 168 C428 170 434 180 436 194 Z" fill="#7C9A5E"/><path d="M436 194 C444 180 450 176 454 168 C444 170 438 180 436 194 Z" fill="#8CAE6B"/><path d="M436 194 C436 180 436 174 436 164 C440 174 440 184 436 194 Z" fill="#6E8F52"/></g>' +
+    '<rect x="0" y="212" width="520" height="18" fill="#F2D4B8"/>' +
+    '<path d="M0 212 H520" stroke="#E7BE99" stroke-width="2"/>' +
+  '</svg>';
 
   /* ============================================================
      2. QR Code generator — byte mode, EC level M, versions 1-10
@@ -781,6 +840,7 @@
         { id: 'sample-r2', staffId: 's1', staffName: '직원 1', score: 4, tags: ['응대가 빨라요'], memo: '바쁜 시간이었는데 금방 챙겨 주셨어요.', table: '3', at: now - 1000 * 60 * 60 * 3, sample: true },
         { id: 'sample-r3', staffId: 's3', staffName: '직원 3', score: 2, tags: ['아쉬운 점이 있어요'], memo: '기다린 시간이 조금 길었어요.', table: null, at: now - 1000 * 60 * 60 * 50, sample: true }
       ],
+      storePhoto: '',
       baseUrl: ''
     };
   }
@@ -789,6 +849,7 @@
     s.storeName = (typeof s.storeName === 'string' && s.storeName.trim()) ? s.storeName.trim() : DEFAULT_STORE;
     s.ratings = Array.isArray(s.ratings) ? s.ratings : [];
     s.baseUrl = typeof s.baseUrl === 'string' ? s.baseUrl : '';
+    s.storePhoto = typeof s.storePhoto === 'string' ? s.storePhoto : '';
     s.staff.forEach(function (st) {
       if (!st.id) st.id = 's' + (Math.floor(Math.random() * 9000) + 1000);
       if (typeof st.name !== 'string' || !st.name) st.name = '직원';
@@ -889,6 +950,34 @@
           saveState();
           renderAll();
           toast(cur.name + ' 프로필 사진을 넣었어요');
+        } catch (e) { toast('사진을 넣지 못했어요'); }
+      };
+      img.onerror = function () { toast('사진을 읽지 못했어요'); };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { toast('사진을 읽지 못했어요'); };
+    reader.readAsDataURL(file);
+  }
+
+  function handleStorePhotoFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var MAX = 900;
+          var scale = Math.min(1, MAX / Math.max(img.width || 1, img.height || 1));
+          var w = Math.max(1, Math.round(img.width * scale));
+          var h = Math.max(1, Math.round(img.height * scale));
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          var ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          state.storePhoto = c.toDataURL('image/jpeg', 0.82);
+          saveState();
+          renderAll();
+          toast('매장 대표 이미지를 넣었어요');
         } catch (e) { toast('사진을 넣지 못했어요'); }
       };
       img.onerror = function () { toast('사진을 읽지 못했어요'); };
@@ -1281,14 +1370,48 @@
       '</div>';
   }
   function introCardHtml(s) {
+    var locked = CUSTOMER_MODE && URL_STAFF;
     return '<div class="overlap-card intro-card">' +
         '<div class="intro-avatar">' + avatarHtml(s, 'avatar-xl') + '</div>' +
         '<span class="role-badge">담당 직원</span>' +
         '<div class="intro-name">' + esc(s.name) + '</div>' +
         (s.intro ? '<div class="greet-bubble">' + esc(s.intro) + '</div>' : '') +
         (s.profile ? '<p class="intro-profile">' + esc(s.profile) + '</p>' : '') +
-        ((CUSTOMER_MODE && URL_STAFF) ? '' : '<button class="switch-btn" data-act="open-staff-grid">' + ICONS.swap + '<span>다른 직원 선택</span></button>') +
+        (locked ? '' : '<button class="switch-btn" data-act="open-staff-grid">' + ICONS.swap + '<span>' + (CUSTOMER_MODE ? '다른 직원 선택' : '미리보기 목록') + '</span></button>') +
       '</div>';
+  }
+  function coverHtml() {
+    return '<div class="store-cover">' +
+      (state.storePhoto ? '<img class="cover-img" src="' + esc(state.storePhoto) + '" alt="매장 대표 이미지">' : STORE_COVER_SVG) +
+      '</div>';
+  }
+  function pickerCardHtml() {
+    return '<div class="overlap-card picker-card">' + coverHtml() +
+      '<div class="picker-body">' +
+        '<div class="picker-title">응대한 직원을 선택해 주세요</div>' +
+        '<div class="staff-grid">' +
+        state.staff.map(function (s) {
+          return '<button class="staff-card' + (s.id === ui.selectedStaffId ? ' sel' : '') + '" data-act="select-staff" data-id="' + esc(s.id) + '">' +
+            avatarHtml(s, '') + '<span class="nm">' + esc(s.name) + '</span>' +
+            (s.intro ? '<span class="say">' + esc(s.intro) + '</span>' : '') +
+            '</button>';
+        }).join('') +
+        '</div>' +
+      '</div></div>';
+  }
+  function adminHomeHtml() {
+    var previews = state.staff.map(function (s) {
+      return '<button class="preview-staff" data-act="select-staff" data-id="' + esc(s.id) + '">' + avatarHtml(s, '') + '<span class="nm">' + esc(s.name) + '</span></button>';
+    }).join('');
+    return '<div class="overlap-card home-card">' + coverHtml() +
+      '<div class="home-body">' +
+        '<span class="home-eyebrow">' + ICONS.coffee + ' 사장님 화면</span>' +
+        '<h2 class="home-title">손님이 보게 될 화면이에요</h2>' +
+        '<p class="home-lead">QR 코드를 만들어 테이블에 두면, 손님 폰에서 바로 친절 평가 화면이 열려요.</p>' +
+        '<button class="cta" data-act="tab" data-tab="qr">QR 코드 보기</button>' +
+        '<div class="home-sub">직원별 화면 미리보기</div>' +
+        '<div class="preview-list">' + previews + '</div>' +
+      '</div></div>';
   }
   function renderRate() {
     var el = document.getElementById('rateBody');
@@ -1313,16 +1436,7 @@
     if (state.staff.length === 0) {
       staffHtml += '<div class="overlap-card picker-card"><div class="empty-card" style="padding:20px 8px">아직 등록된 직원이 없어요.<br>‘점수 집계’ 탭 아래 <b>직원 설정</b>에서 직원을 추가해 주세요.</div></div>';
     } else if (showPicker) {
-      staffHtml += '<div class="overlap-card picker-card">' +
-        '<div class="picker-title">응대한 직원을 선택해 주세요</div>' +
-        '<div class="staff-grid">' +
-        state.staff.map(function (s) {
-          return '<button class="staff-card' + (s.id === ui.selectedStaffId ? ' sel' : '') + '" data-act="select-staff" data-id="' + esc(s.id) + '">' +
-            avatarHtml(s, '') + '<span class="nm">' + esc(s.name) + '</span>' +
-            (s.intro ? '<span class="say">' + esc(s.intro) + '</span>' : '') +
-            '</button>';
-        }).join('') +
-        '</div></div>';
+      staffHtml += CUSTOMER_MODE ? pickerCardHtml() : adminHomeHtml();
     } else {
       staffHtml += introCardHtml(staff);
     }
@@ -1552,6 +1666,14 @@
       '</div>' + feedHtml +
       '<h3 class="sub-head" id="staffSettings">직원 설정</h3>' +
       '<div class="card settings">' +
+        '<div class="store-cover-edit">' +
+          '<div class="sce-head"><span class="sce-title">매장 대표 이미지</span><span class="sce-sub">사진을 올리면 대표 배너로 보여요</span></div>' +
+          '<div class="store-photo-thumb">' + (state.storePhoto ? '<img src="' + esc(state.storePhoto) + '" alt="매장 대표 이미지">' : STORE_COVER_SVG) + '</div>' +
+          '<div class="store-photo-btns">' +
+            '<label class="btn tiny ghost upload-btn">사진 올리기<input type="file" accept="image/*" data-field="storePhoto" data-id="store" aria-label="매장 대표 이미지 올리기"></label>' +
+            (state.storePhoto ? '<button class="btn tiny ghost" data-act="clear-store-photo">기본 이미지로</button>' : '') +
+          '</div>' +
+        '</div>' +
         '<label class="setting-row"><span class="s-lab">매장 이름</span><input id="storeNameInput" class="text-input" value="' + esc(state.storeName) + '" maxlength="30" placeholder="예: 강남 미소식당"></label>' +
         '<div class="staff-edit-list">' + staffEditHtml + '</div>' +
         '<div class="add-staff"><input id="newStaffInput" class="text-input" placeholder="새 직원 이름 (예: 민지)" maxlength="20" aria-label="새 직원 이름"><button class="btn ghost" data-act="add-staff">직원 추가</button></div>' +
@@ -1706,6 +1828,12 @@
         if (st) { st.photo = ''; saveState(); renderAll(); toast('프로필 사진을 뺐어요'); }
         break;
       }
+      case 'clear-store-photo':
+        state.storePhoto = '';
+        saveState();
+        renderAll();
+        toast('매장 대표 이미지를 기본 일러스트로 되돌렸어요');
+        break;
       case 'add-staff': {
         var inp = document.getElementById('newStaffInput');
         doAddStaff(inp ? inp.value : '');
@@ -1766,6 +1894,10 @@
     }
     var field = t.getAttribute && t.getAttribute('data-field');
     if (!field) return;
+    if (field === 'storePhoto') {
+      if (t.files && t.files[0]) handleStorePhotoFile(t.files[0]);
+      return;
+    }
     var sid = t.getAttribute('data-id');
     var st = staffById(sid);
     if (!st) return;
