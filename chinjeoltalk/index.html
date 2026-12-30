@@ -1310,8 +1310,14 @@
     return v;
   }
   function exportCsv() {
-    var rows = [['일시', '직원', '별점', '태그', '메모', '테이블', '구분']];
+    var totals = {};
+    state.ratings.forEach(function (r) {
+      var k = r.staffId || r.staffName || '';
+      totals[k] = (totals[k] || 0) + (Number(r.score) || 0);
+    });
+    var rows = [['일시', '직원', '별점', '태그', '메모', '테이블', '구분', '총점 합산']];
     state.ratings.slice().sort(function (a, b) { return a.at - b.at; }).forEach(function (r) {
+      var k = r.staffId || r.staffName || '';
       rows.push([
         fmtFull(r.at),
         nameOfStaffId(r.staffId, r.staffName),
@@ -1319,7 +1325,8 @@
         (r.tags || []).join(' / '),
         r.memo || '',
         r.table || '',
-        r.sample ? '예시' : '실제'
+        r.sample ? '예시' : '실제',
+        totals[k] || 0
       ]);
     });
     var csv = '\uFEFF' + rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n') + '\r\n';
@@ -1583,11 +1590,12 @@
       boardHtml = '<div class="board">' + boardStaff.map(function (s) {
         var list = ratings.filter(function (r) { return r.staffId === s.id; });
         var n = list.length;
-        var a = n ? list.reduce(function (sum, r) { return sum + r.score; }, 0) / n : 0;
+        var sum = list.reduce(function (tot, r) { return tot + r.score; }, 0);
+        var a = n ? sum / n : 0;
         var tt = topTag(list);
         var pct = n ? Math.max(6, Math.min(100, a / 5 * 100)) : 0;
         var meta = n
-          ? ('평가 ' + n + '건' + (tt ? ' · 많이 고른 칭찬 <b>' + esc(tt) + '</b>' : ''))
+          ? ('평가 ' + n + '건 · <b>합산 ' + sum + '점</b>' + (tt ? ' · 많이 고른 칭찬 <b>' + esc(tt) + '</b>' : ''))
           : '아직 평가가 없어요';
         var open = ui.expandedStaff === s.id;
         var memos = '';
