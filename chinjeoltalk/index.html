@@ -147,6 +147,10 @@
   .store-cover .cover-img{width:100%;height:100%;object-fit:cover;display:block}
   .store-cover .cover-art{width:100%;height:100%;display:block}
   .store-cover::after{content:'';position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(180deg,rgba(41,30,24,0),rgba(41,30,24,.16));pointer-events:none}
+  .store-cover .cover-edit-btn{position:absolute;right:10px;bottom:14px;z-index:3;display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;background:rgba(255,255,255,.93);color:var(--ink-2);font-size:11px;font-weight:800;padding:6px 10px;box-shadow:0 2px 8px rgba(41,30,24,.18);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .store-cover .cover-edit-btn:active{transform:scale(.96);background:#fff}
+  .store-cover .cover-edit-btn svg{width:13px;height:13px;color:var(--accent)}
+  .store-cover .cover-reset-btn{position:absolute;left:10px;bottom:14px;z-index:3;border:0;border-radius:999px;background:rgba(41,30,24,.56);color:#fff;font-size:11px;font-weight:700;padding:6px 10px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   .home-eyebrow{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border:1px solid #F8DCC7;border-radius:999px;padding:3px 10px;line-height:1.35}
   .home-eyebrow svg{width:12px;height:12px}
   .home-title{font-size:18px;font-weight:900;color:var(--ink);letter-spacing:-.01em;margin:7px 0 3px}
@@ -332,6 +336,7 @@
   </nav>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input type="file" id="storePhotoPicker" accept="image/*" style="display:none" aria-hidden="true" tabindex="-1">
 <div id="printSheet"></div>
 
 <script>
@@ -381,7 +386,8 @@
     checkBig: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="M8.4 10.75l7.2-4.35M8.4 13.25l7.2 4.35"/></svg>',
     swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>',
-    coffee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5.2a4.8 4.8 0 0 1-4.8 4.8H8.8A4.8 4.8 0 0 1 4 14.2z"/><path d="M16 10.2h1.6a2.6 2.6 0 0 1 0 5.2H16"/><path d="M8 3.4v2.2M12 2.8V5"/></svg>'
+    coffee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5.2a4.8 4.8 0 0 1-4.8 4.8H8.8A4.8 4.8 0 0 1 4 14.2z"/><path d="M16 10.2h1.6a2.6 2.6 0 0 1 0 5.2H16"/><path d="M8 3.4v2.2M12 2.8V5"/></svg>',
+    camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.8h5.4l1.2 1.8h1.6A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.4" r="3.1"/></svg>'
   };
 
   /* Default store cover illustration (warm boutique cafe / restaurant, inline SVG) */
@@ -1380,13 +1386,19 @@
         (locked ? '' : '<button class="switch-btn" data-act="open-staff-grid">' + ICONS.swap + '<span>' + (CUSTOMER_MODE ? '다른 직원 선택' : '미리보기 목록') + '</span></button>') +
       '</div>';
   }
-  function coverHtml() {
+  function coverHtml(showEdit) {
+    var editBtns = '';
+    if (showEdit) {
+      editBtns = '<button type="button" class="cover-edit-btn" data-act="pick-store-photo">' + ICONS.camera + '<span>이미지 바꾸기</span></button>' +
+        (state.storePhoto ? '<button type="button" class="cover-reset-btn" data-act="clear-store-photo">기본 이미지로</button>' : '');
+    }
     return '<div class="store-cover">' +
       (state.storePhoto ? '<img class="cover-img" src="' + esc(state.storePhoto) + '" alt="매장 대표 이미지">' : STORE_COVER_SVG) +
+      editBtns +
       '</div>';
   }
   function pickerCardHtml() {
-    return '<div class="overlap-card picker-card">' + coverHtml() +
+    return '<div class="overlap-card picker-card">' + coverHtml(false) +
       '<div class="picker-body">' +
         '<div class="picker-title">응대한 직원을 선택해 주세요</div>' +
         '<div class="staff-grid">' +
@@ -1403,7 +1415,7 @@
     var previews = state.staff.map(function (s) {
       return '<button class="preview-staff" data-act="select-staff" data-id="' + esc(s.id) + '">' + avatarHtml(s, '') + '<span class="nm">' + esc(s.name) + '</span></button>';
     }).join('');
-    return '<div class="overlap-card home-card">' + coverHtml() +
+    return '<div class="overlap-card home-card">' + coverHtml(true) +
       '<div class="home-body">' +
         '<span class="home-eyebrow">' + ICONS.coffee + ' 사장님 화면</span>' +
         '<h2 class="home-title">손님이 보게 될 화면이에요</h2>' +
@@ -1670,8 +1682,8 @@
           '<div class="sce-head"><span class="sce-title">매장 대표 이미지</span><span class="sce-sub">사진을 올리면 대표 배너로 보여요</span></div>' +
           '<div class="store-photo-thumb">' + (state.storePhoto ? '<img src="' + esc(state.storePhoto) + '" alt="매장 대표 이미지">' : STORE_COVER_SVG) + '</div>' +
           '<div class="store-photo-btns">' +
-            '<label class="btn tiny ghost upload-btn">사진 올리기<input type="file" accept="image/*" data-field="storePhoto" data-id="store" aria-label="매장 대표 이미지 올리기"></label>' +
-            (state.storePhoto ? '<button class="btn tiny ghost" data-act="clear-store-photo">기본 이미지로</button>' : '') +
+            '<button type="button" class="btn tiny ghost" data-act="pick-store-photo">사진 올리기</button>' +
+            (state.storePhoto ? '<button type="button" class="btn tiny ghost" data-act="clear-store-photo">기본 이미지로</button>' : '') +
           '</div>' +
         '</div>' +
         '<label class="setting-row"><span class="s-lab">매장 이름</span><input id="storeNameInput" class="text-input" value="' + esc(state.storeName) + '" maxlength="30" placeholder="예: 강남 미소식당"></label>' +
@@ -1834,6 +1846,11 @@
         renderAll();
         toast('매장 대표 이미지를 기본 일러스트로 되돌렸어요');
         break;
+      case 'pick-store-photo': {
+        var storePicker = document.getElementById('storePhotoPicker');
+        if (storePicker) { try { storePicker.click(); } catch (e) {} }
+        break;
+      }
       case 'add-staff': {
         var inp = document.getElementById('newStaffInput');
         doAddStaff(inp ? inp.value : '');
@@ -1877,6 +1894,11 @@
   function onChange(e) {
     var t = e.target;
     if (!t) return;
+    if (t.id === 'storePhotoPicker') {
+      if (t.files && t.files[0]) handleStorePhotoFile(t.files[0]);
+      t.value = '';
+      return;
+    }
     if (t.id === 'storeNameTop') { commitStoreName(t.value); return; }
     if (t.id === 'storeNameInput') {
       var nm = t.value.trim() || DEFAULT_STORE;
